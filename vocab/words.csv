@@ -1,0 +1,307 @@
+word,meaning,pos,chapter
+appreciation,"감사, 감상",명사,Ch.1
+participation,참가,명사,Ch.1
+participant,참가자,명사,Ch.1
+equipment,장비,명사,Ch.1
+enthusiasm,열정,명사,Ch.1
+purpose,목적,명사,Ch.1
+compliance,준수 (in compliance with ~에 따라),명사,Ch.1
+recognition,"인정, 인식",명사,Ch.1
+identification,"신분증, 신원 확인",명사,Ch.1
+office supplies,사무용품,명사,Ch.1
+customer satisfaction,고객 만족,명사,Ch.1
+job openings,"공석, 일자리",명사,Ch.1
+marketing strategy,마케팅 전략,명사,Ch.1
+expiration date,만료일,명사,Ch.1
+interest rate,이자율,명사,Ch.1
+safety regulations,안전 규정,명사,Ch.1
+assembly line,조립 라인,명사,Ch.1
+sales figures,매출 수치,명사,Ch.1
+awards ceremony,시상식,명사,Ch.1
+innovation,혁신,명사,Ch.1
+reflection,반영,명사,Ch.1
+advice,조언,명사,Ch.1
+merchandise,상품,명사,Ch.1
+access,"접근, 이용",명사,Ch.1
+assistance,"지원, 도움",명사,Ch.1
+luggage,수하물,명사,Ch.1
+stationery,문구류,명사,Ch.1
+stationary,"정지된, 움직이지 않는",형용사,Ch.1
+funding,자금 제공,명사,Ch.1
+furniture,가구,명사,Ch.1
+produce,농산물,명사,Ch.1
+permit,허가증,명사,Ch.1
+permission,"허락, 승인",명사,Ch.1
+certificate,"증명서, 자격증",명사,Ch.1
+certification,"증명, 인증",명사,Ch.1
+seating,좌석 (배치),명사,Ch.1
+accountant,회계사,명사,Ch.1
+accounting,회계,명사,Ch.1
+applicant,지원자,명사,Ch.1
+application,"신청(서), 지원(서)",명사,Ch.1
+assistant,"조수, 보조원",명사,Ch.1
+correspondent,"통신원, 특파원",명사,Ch.1
+correspondence,"서신, 편지",명사,Ch.1
+management,"경영, 관리",명사,Ch.1
+investor,투자자,명사,Ch.1
+investment,투자,명사,Ch.1
+founder,설립자,명사,Ch.1
+foundation,"설립, 재단",명사,Ch.1
+architect,건축가,명사,Ch.1
+architecture,건축(학),명사,Ch.1
+candidate,"후보자, 지원자",명사,Ch.1
+candidacy,입후보,명사,Ch.1
+manufacturer,"제조업자, 제조업체",명사,Ch.1
+manufacturing,제조업,명사,Ch.1
+supplier,"공급업자, 공급업체",명사,Ch.1
+distributor,"유통업자, 유통업체",명사,Ch.1
+proposal,제안(서),명사,Ch.1
+arrival,도착,명사,Ch.1
+approval,승인,명사,Ch.1
+initiative,"계획, 진취성",명사,Ch.1
+alternative,대안,명사,Ch.1
+objective,목표,명사,Ch.1
+representative,"대표자, 직원 (sales representative 판매 사원)",명사,Ch.1
+occupation,직업,명사,Ch.1
+occupant,"거주자, 점유자",명사,Ch.1
+qualification,"자격, 자격 요건",명사,Ch.1
+résumé,이력서,명사,Ch.1
+demonstration,"시연, 설명",명사,Ch.1
+refreshments,다과,명사,Ch.1
+inventory,재고,명사,Ch.1
+oversee,감독하다,동사,Ch.2
+attendance,"참석, 출석",명사,Ch.2
+be acclaimed for,~로 호평받다,표현,Ch.2
+invaluable,매우 귀중한,형용사,Ch.2
+enhance,향상시키다,동사,Ch.2
+exceed,"초과하다, 넘어서다",동사,Ch.2
+expectation,"기대, 예상",명사,Ch.2
+implement,시행하다,동사,Ch.2
+boost,"증진하다, 높이다",동사,Ch.2
+productivity,생산성,명사,Ch.2
+renovate,"보수하다, 개조하다",동사,Ch.2
+submit,제출하다,동사,Ch.2
+deadline,마감일,명사,Ch.2
+recommendation letter,추천서,명사,Ch.2
+entry,"출품작, 참가작",명사,Ch.2
+renowned,"유명한, 명성 있는",형용사,Ch.2
+be equipped with,~을 갖추고 있다,표현,Ch.2
+be involved in,~에 관여하다,표현,Ch.2
+be known for,~로 유명하다,표현,Ch.2
+be based in,~에 본사를 두다,표현,Ch.2
+appoint,임명하다,동사,Ch.2
+shareholder,주주,명사,Ch.2
+achievement,"성취, 업적",명사,Ch.2
+fasten,"매다, 고정하다",동사,Ch.2
+numerous,수많은,형용사,Ch.2
+distribute,"배포하다, 유통하다",동사,Ch.2
+complimentary,무료의,형용사,Ch.2
+negotiation,협상,명사,Ch.2
+restructuring,구조조정,명사,Ch.2
+extensive,"광범위한, 폭넓은",형용사,Ch.2
+informative,유익한,형용사,Ch.3
+specific,"구체적인, 명확한",형용사,Ch.3
+insurance,보험,명사,Ch.3
+considerable,상당한,형용사,Ch.3
+considerate,사려 깊은,형용사,Ch.3
+expansive,"광활한, 포괄적인",형용사,Ch.3
+favorable,"우호적인, 호의적인",형용사,Ch.3
+responsive,"반응하는, 즉각 대응하는",형용사,Ch.3
+responsible,책임 있는,형용사,Ch.3
+successive,연속적인,형용사,Ch.3
+consecutive,연속적인,형용사,Ch.3
+comparable,"비슷한, 비교할 만한",형용사,Ch.3
+comparative,"비교의, 상대적인",형용사,Ch.3
+reliable,믿을 만한,형용사,Ch.3
+reliant,의존하는,형용사,Ch.3
+strictly,엄격하게,부사,Ch.3
+charming,매력적인,형용사,Ch.3
+atmosphere,분위기,명사,Ch.3
+breathtaking,"숨이 멎는 듯한, 놀라운",형용사,Ch.3
+amicable,우호적인,형용사,Ch.3
+ambiguous,모호한,형용사,Ch.3
+apparent,명백한,형용사,Ch.3
+anonymous,익명의,형용사,Ch.3
+attribute A to B,A를 B의 덕분(탓)으로 보다,표현,Ch.3
+dedication,헌신,명사,Ch.3
+friendly,친절한,형용사,Ch.3
+costly,"비싼, 대가가 큰",형용사,Ch.3
+timely,시기적절한,형용사,Ch.3
+orderly,질서정연한,형용사,Ch.3
+promptly,"신속하게, 즉시",부사,Ch.3
+primarily,주로,부사,Ch.3
+affordable,(가격이) 적당한,형용사,Ch.3
+efficiently,효율적으로,부사,Ch.3
+hardly,거의 ~않다,부사,Ch.3
+highly,"매우, 높이",부사,Ch.3
+closely,"면밀히, 밀접하게",부사,Ch.3
+lately,최근에,부사,Ch.3
+rarely,"거의 ~않다, 드물게",부사,Ch.3
+seldom,좀처럼 ~않다,부사,Ch.3
+scarcely,거의 ~않다,부사,Ch.3
+breach,"위반, 침해",명사,Ch.3
+approximately,대략,부사,Ch.3
+roughly,대략,부사,Ch.3
+up to,최대 ~까지,표현,Ch.3
+mainly,주로,부사,Ch.3
+formerly,"이전에, 예전에",부사,Ch.3
+originally,원래,부사,Ch.3
+agricultural,농업의,형용사,Ch.3
+repurpose,용도를 변경하다,동사,Ch.3
+interruption,"중단, 방해",명사,Ch.3
+disrupt,"방해하다, 지장을 주다",동사,Ch.3
+diverse,다양한,형용사,Ch.3
+heritage,유산,명사,Ch.3
+insight,통찰(력),명사,Ch.3
+typo,오타,명사,Ch.3
+noticeable,눈에 띄는,형용사,Ch.3
+underneath,~ 아래에,전치사,Ch.4
+owing to,~ 때문에,전치사,Ch.4
+due to,~ 때문에,전치사,Ch.4
+on account of,~ 때문에,전치사,Ch.4
+following,~ 후에 / 다음의,전치사,Ch.4
+regarding,~에 관하여,전치사,Ch.4
+concerning,~에 관하여,전치사,Ch.4
+notwithstanding,~에도 불구하고,전치사,Ch.4
+in case of,~의 경우에 (대비하여),전치사,Ch.4
+in the event of,~할 경우에,전치사,Ch.4
+as a result of,~의 결과로,전치사,Ch.4
+in light of,"~에 비추어, ~을 고려하여",전치사,Ch.4
+ahead of,~보다 앞서,전치사,Ch.4
+throughout,"~ 내내, ~ 도처에",전치사,Ch.4
+within,~ 이내에,전치사,Ch.4
+written consent,서면 동의,명사,Ch.4
+authorization,"허가, 권한 부여",명사,Ch.4
+among,"~ 중에, ~ 사이에",전치사,Ch.4
+inclement weather,악천후,명사,Ch.4
+arrange for,"~을 준비하다, 마련하다",표현,Ch.4
+account for,설명하다 / 차지하다,표현,Ch.4
+portable,"휴대용의, 휴대하기 쉬운",형용사,Ch.4
+minutes,회의록,명사,Ch.4
+rather than,"~보다는, ~ 대신에",표현,Ch.4
+once,"~하자마자, 일단 ~하면",접속사,Ch.4
+provided that,~라면,접속사,Ch.4
+unless,~하지 않는 한,접속사,Ch.4
+as long as,~하는 한,접속사,Ch.4
+now that,~이므로,접속사,Ch.4
+whereas,~인 반면에,접속사,Ch.4
+so that,~할 수 있도록,접속사,Ch.4
+swiftly,신속하게,부사,Ch.4
+adhere to,"준수하다, 고수하다",표현,Ch.4
+resume,재개하다,동사,Ch.4
+unfavorable,"불리한, 좋지 않은",형용사,Ch.4
+venue,장소,명사,Ch.4
+deteriorate,악화되다,동사,Ch.4
+cost-cutting measures,비용 절감 조치,명사,Ch.4
+commuter,통근자,명사,Ch.4
+personalized,개인 맞춤형의,형용사,Ch.4
+uncertain,불확실한,형용사,Ch.5
+state,"진술하다, 명시하다",동사,Ch.5
+leak,새다,동사,Ch.5
+rumor,소문,명사,Ch.5
+resign,사임하다,동사,Ch.5
+resignation,사임,명사,Ch.5
+priority,우선순위,명사,Ch.5
+sustainability,지속 가능성,명사,Ch.5
+evident,"분명한, 명백한",형용사,Ch.5
+eco-friendly,친환경적인,형용사,Ch.5
+verify,"확인하다, 검증하다",동사,Ch.5
+maintenance,유지 보수,명사,Ch.5
+chairperson,의장,명사,Ch.5
+knowledgeable,"박식한, 잘 아는",형용사,Ch.5
+garner,"얻다, 모으다",동사,Ch.5
+expertise,전문 지식,명사,Ch.5
+collaborate,협력하다,동사,Ch.5
+well-versed in,~에 정통한,표현,Ch.5
+demanding,"요구가 많은, 까다로운",형용사,Ch.6
+mandatory,의무적인,형용사,Ch.6
+however,그러나,부사,Ch.6
+on the other hand,다른 한편으로,표현,Ch.6
+on the contrary,그와 반대로,표현,Ch.6
+conversely,정반대로,부사,Ch.6
+nevertheless,그럼에도 불구하고,부사,Ch.6
+nonetheless,그럼에도 불구하고,부사,Ch.6
+otherwise,그렇지 않으면,부사,Ch.6
+even so,그렇기는 하지만,표현,Ch.6
+therefore,따라서,부사,Ch.6
+thus,따라서,부사,Ch.6
+hence,그러므로,부사,Ch.6
+accordingly,"그에 따라, 그래서",부사,Ch.6
+consequently,그 결과,부사,Ch.6
+moreover,게다가,부사,Ch.6
+furthermore,더욱이,부사,Ch.6
+in addition,게다가,표현,Ch.6
+setback,"차질, 좌절",명사,Ch.6
+downturn,"침체, 하락",명사,Ch.6
+pose,(문제 등을) 제기하다,동사,Ch.6
+anticipated,예상된,형용사,Ch.6
+profitability,수익성,명사,Ch.6
+talent pool,인재 풀,명사,Ch.6
+streamline,"간소화하다, 능률화하다",동사,Ch.7
+pretend,~인 척하다,동사,Ch.7
+determine,"결정하다, 알아내다",동사,Ch.7
+decline,거절하다 / 감소하다,동사,Ch.7
+strive,"노력하다, 애쓰다",동사,Ch.7
+seek,"구하다, ~하려고 하다",동사,Ch.7
+remind,상기시키다,동사,Ch.7
+instruct,지시하다,동사,Ch.7
+enable,~할 수 있게 하다,동사,Ch.7
+opportunity,기회,명사,Ch.7
+authority,권한,명사,Ch.7
+intention,의도,명사,Ch.7
+postpone,연기하다,동사,Ch.7
+put off,미루다,표현,Ch.7
+discontinue,중단하다,동사,Ch.7
+deny,부인하다,동사,Ch.7
+defect,결함,명사,Ch.7
+contribute to,~에 기여하다,표현,Ch.7
+look forward to,~을 고대하다,표현,Ch.7
+be dedicated to,"~에 전념하다, 헌신하다",표현,Ch.7
+be committed to,~에 전념하다,표현,Ch.7
+object to,~에 반대하다,표현,Ch.7
+be used to,~에 익숙하다,표현,Ch.7
+enclosed,동봉된,형용사,Ch.7
+rising,"오르는, 증가하는",형용사,Ch.7
+remaining,남아 있는,형용사,Ch.7
+existing,기존의,형용사,Ch.7
+specializing in,~을 전문으로 하는,표현,Ch.7
+leading,"선두적인, 가장 중요한",형용사,Ch.7
+lasting,"지속적인, 영속적인",형용사,Ch.7
+promising,유망한,형용사,Ch.7
+missing,"분실된, 없어진",형용사,Ch.7
+emerging,"떠오르는, 신흥의",형용사,Ch.7
+upcoming,"다가오는, 곧 있을",형용사,Ch.7
+rewarding,보람 있는,형용사,Ch.7
+detailed,상세한,형용사,Ch.7
+designated,지정된,형용사,Ch.7
+skilled,숙련된,형용사,Ch.7
+distinguished,"저명한, 뛰어난",형용사,Ch.7
+accomplished,기량이 뛰어난,형용사,Ch.7
+damaged,"손상된, 하자가 있는",형용사,Ch.7
+customized,맞춤형의,형용사,Ch.7
+disappointing,실망스러운,형용사,Ch.7
+outcome,결과,명사,Ch.7
+unless otherwise stated,달리 명시되지 않는 한,표현,Ch.8
+unless otherwise noted,달리 언급이 없으면,표현,Ch.8
+as scheduled,예정대로,표현,Ch.8
+as requested,요청받은 대로,표현,Ch.8
+as expected,예상대로,표현,Ch.8
+as directed,지시받은 대로,표현,Ch.8
+when possible,"가능한 한, 가능할 때",표현,Ch.8
+when necessary,필요할 때,표현,Ch.8
+when unavoidable,부득이한 경우에,표현,Ch.8
+off duty,비번인,표현,Ch.8
+on duty,근무 중인,표현,Ch.8
+adopt,채택하다,동사,Ch.8
+thoroughly,철저히,부사,Ch.8
+showcase,선보이다,동사,Ch.8
+examine,"검사하다, 조사하다",동사,Ch.8
+utilize,활용하다,동사,Ch.8
+suggestion box,건의함,명사,Ch.8
+flexible,유연한,형용사,Ch.8
+efficient,효율적인,형용사,Ch.8
+profitable,수익성 있는,형용사,Ch.8
+remarkable,"주목할 만한, 놀라운",형용사,Ch.8
+qualified,자격을 갖춘,형용사,Ch.8
+by far,단연코,표현,Ch.8
+competitive,경쟁력 있는,형용사,Ch.8

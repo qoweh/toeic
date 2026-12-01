@@ -1,0 +1,504 @@
+<title>토익 단어 테스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column, a word card in the middle like an index card on a desk; stats above, controls below. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #18202c;
+  --muted: #5d6878;
+  --line: #dde2ea;
+  --accent: #2d5bd8;
+  --accent-soft: #e6edfc;
+  --bad: #c8412f;
+  --bad-soft: #fbe9e6;
+  --mid: #b07a10;
+  --mid-soft: #fbf1dc;
+  --good: #23824f;
+  --good-soft: #e3f3ea;
+  --font-word: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #1a2029; --ink: #e8ecf2; --muted: #9aa5b5; --line: #2b3340;
+    --accent: #7c9cf5; --accent-soft: #1f2a44; --bad: #f08a7a; --bad-soft: #3a211d;
+    --mid: #e0b45a; --mid-soft: #362c16; --good: #6cc995; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #1a2029; --ink: #e8ecf2; --muted: #9aa5b5; --line: #2b3340;
+  --accent: #7c9cf5; --accent-soft: #1f2a44; --bad: #f08a7a; --bad-soft: #3a211d;
+  --mid: #e0b45a; --mid-soft: #362c16; --good: #6cc995; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 560px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+.sync { font-size: 12px; color: var(--muted); }
+nav { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+nav button { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 500; padding: 8px; border-radius: 7px; cursor: pointer; }
+nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: 12px; color: var(--muted); }
+@media (max-width: 420px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.primary { border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 16px; padding: 13px; border-radius: 10px; cursor: pointer; }
+.primary:disabled { opacity: 0.45; cursor: default; }
+.ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px 20px 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; min-height: 230px; justify-content: center; }
+.meta { display: flex; gap: 6px; font-size: 12px; color: var(--muted); }
+.meta span { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.word { font-family: var(--font-word); font-weight: 650; font-size: clamp(30px, 8vw, 42px); line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.meaning { font-size: 19px; font-weight: 500; min-height: 1.5em; }
+.meaning.cover { color: var(--muted); font-size: 14px; font-weight: 400; }
+.grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grades button { border: 1px solid var(--line); font: inherit; font-weight: 700; padding: 13px 6px; border-radius: 10px; cursor: pointer; }
+.g0 { background: var(--bad-soft); color: var(--bad); }
+.g1 { background: var(--mid-soft); color: var(--mid); }
+.g2 { background: var(--good-soft); color: var(--good); }
+.grades small { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
+.options { display: grid; gap: 8px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; padding: 12px 14px; border-radius: 10px; cursor: pointer; display: flex; gap: 10px; }
+.opt kbd { color: var(--muted); font-family: inherit; font-size: 12px; min-width: 1em; }
+.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 700; }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.row { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 500; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+td.w { font-family: var(--font-word); font-weight: 650; font-size: 16px; }
+.scroll { overflow-x: auto; }
+.empty { color: var(--muted); text-align: center; padding: 20px 8px; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.summary div { border-radius: 10px; padding: 10px; }
+.summary b { display: block; font-size: 22px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>토익 단어 테스트</h1>
+    <span class="sync" id="sync">불러오는 중…</span>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" id="tab-study" aria-selected="true">학습</button>
+    <button role="tab" id="tab-wrong" aria-selected="false">오답 노트</button>
+    <button role="tab" id="tab-progress" aria-selected="false">진도</button>
+  </nav>
+
+  <section id="view-home">
+    <div class="stats">
+      <div class="stat"><b id="st-due">0</b><span>오늘 복습</span></div>
+      <div class="stat"><b id="st-new">0</b><span>새 단어</span></div>
+      <div class="stat"><b id="st-known">0</b><span>익힌 단어</span></div>
+      <div class="stat"><b id="st-today">0</b><span>오늘 푼 수</span></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <div>
+        <div class="label">방식</div>
+        <div class="seg" id="modes">
+          <button class="chip" data-mode="flash" aria-pressed="true">카드 (뜻 떠올리기)</button>
+          <button class="chip" data-mode="choice" aria-pressed="false">4지선다</button>
+        </div>
+      </div>
+      <div>
+        <div class="label">범위</div>
+        <div class="chips" id="chapters"></div>
+      </div>
+      <div>
+        <div class="label">한 번에 풀 단어 수</div>
+        <div class="seg" id="sizes">
+          <button class="chip" data-size="10" aria-pressed="false">10</button>
+          <button class="chip" data-size="20" aria-pressed="true">20</button>
+          <button class="chip" data-size="30" aria-pressed="false">30</button>
+        </div>
+      </div>
+      <button class="primary" id="start">시작</button>
+      <p class="hint" id="plan-hint"></p>
+    </div>
+  </section>
+
+  <section id="view-session" hidden>
+    <div class="row"><span class="hint" id="count"></span><button class="ghost" id="quit">그만하기</button></div>
+    <div class="bar" style="margin-top:8px"><i id="bar" style="width:0%"></i></div>
+    <div class="card" style="margin-top:12px">
+      <div class="meta"><span id="c-pos"></span><span id="c-ch"></span></div>
+      <div class="word" id="c-word"></div>
+      <div class="meaning cover" id="c-meaning"></div>
+    </div>
+    <div id="flash-controls" style="margin-top:12px">
+      <button class="primary" id="reveal" style="width:100%">뜻 보기 <small style="font-weight:400">(Space)</small></button>
+      <div class="grades" id="grades" hidden>
+        <button class="g0" data-g="0">몰랐음<small>1</small></button>
+        <button class="g1" data-g="1">헷갈림<small>2</small></button>
+        <button class="g2" data-g="2">알았음<small>3</small></button>
+      </div>
+    </div>
+    <div id="choice-controls" style="margin-top:12px" hidden>
+      <div class="options" id="options"></div>
+      <button class="primary" id="next" style="width:100%;margin-top:10px" hidden>다음 <small style="font-weight:400">(Enter)</small></button>
+    </div>
+  </section>
+
+  <section id="view-done" hidden>
+    <div class="panel">
+      <div style="font-weight:700;font-size:17px">이번 세트 끝</div>
+      <div class="summary">
+        <div class="g2"><b id="sum-2">0</b>알았음</div>
+        <div class="g1"><b id="sum-1">0</b>헷갈림</div>
+        <div class="g0"><b id="sum-0">0</b>몰랐음</div>
+      </div>
+      <div id="sum-missed"></div>
+      <div class="row">
+        <button class="ghost" id="home">처음으로</button>
+        <button class="primary" id="again" style="flex:1">한 세트 더</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-wrong" hidden>
+    <div class="panel">
+      <div class="row">
+        <span style="font-weight:700">자주 틀린 단어</span>
+        <button class="chip" id="toggle-meaning" aria-pressed="false">뜻 가리기</button>
+      </div>
+      <div class="scroll"><table id="wrong-table"></table></div>
+      <button class="primary" id="drill-wrong">틀린 단어만 풀기</button>
+    </div>
+  </section>
+
+  <section id="view-progress" hidden>
+    <div class="panel">
+      <span style="font-weight:700">챕터별 진도</span>
+      <div class="scroll"><table id="progress-table"></table></div>
+      <p class="hint">익힘 = 연속으로 맞혀서 다음 복습이 7일 이상 남은 단어. 복습 간격은 1 · 3 · 7 · 14 · 30 · 60일로 늘어나요.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const WORDS = __WORDS__;
+const DAY = 86400000;
+const INTERVALS = [0, 1, 3, 7, 14, 30, 60];
+const LS_KEY = "toeic-vocab-progress-v1";
+const $ = (id) => document.getElementById(id);
+
+let progress = { cards: {}, days: {}, updated: 0 };
+let settings = { mode: "flash", size: 20, chapters: [] };
+let session = null;
+let db = null, docRef = null, saveTimer = null, saving = false, dirty = false;
+
+const chapterList = [...new Set(WORDS.map((w) => w.c))];
+const byWord = Object.fromEntries(WORDS.map((w) => [w.w, w]));
+const todayKey = () => new Date().toLocaleDateString("sv-SE");
+
+function readLocal() {
+  try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch { return null; }
+}
+function writeLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch {}
+}
+function setSync(text) { $("sync").textContent = text; }
+
+// ---------- storage ----------
+async function connect() {
+  const local = readLocal();
+  if (local && local.cards) progress = local;
+  renderHome();
+  try {
+    const [dbNs, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const uid = user ? await user.id() : null;
+    if (!dbNs || !uid) { setSync("이 브라우저에만 저장돼요"); return; }
+    db = dbNs;
+    docRef = db.doc("data/users/" + uid + "/progress");
+    const snap = await docRef.get();
+    if (snap.exists) {
+      const remote = snap.data();
+      if (!local || (remote.updated || 0) >= (local.updated || 0)) progress = structuredClone(remote);
+      else scheduleSave();
+    } else if (Object.keys(progress.cards).length) scheduleSave();
+    progress.cards ||= {}; progress.days ||= {};
+    writeLocal();
+    setSync("기기 간 동기화됨");
+    if (!session) renderHome();
+  } catch (e) {
+    setSync("이 브라우저에만 저장돼요");
+  }
+}
+function scheduleSave() {
+  writeLocal();
+  if (!docRef) return;
+  setSync("저장 중…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 1200);
+}
+async function flush() {
+  if (!docRef) return;
+  if (saving) { dirty = true; return; }
+  saving = true; dirty = false;
+  try {
+    await docRef.set(JSON.parse(JSON.stringify(progress)));
+    setSync("기기 간 동기화됨");
+  } catch (e) {
+    setSync(e && e.code === "quota_exceeded" ? "저장 공간이 가득 찼어요" : "저장 실패 · 이 브라우저에는 남아 있어요");
+  } finally {
+    saving = false;
+    if (dirty) flush();
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && saveTimer) { clearTimeout(saveTimer); flush(); } });
+
+// ---------- scheduling ----------
+const inScope = (w) => !settings.chapters.length || settings.chapters.includes(w.c);
+function counts(list = WORDS) {
+  const now = Date.now();
+  let due = 0, fresh = 0, known = 0;
+  for (const w of list) {
+    const c = progress.cards[w.w];
+    if (!c) fresh++;
+    else { if (c.d <= now) due++; if (c.b >= 3) known++; }
+  }
+  return { due, fresh, known };
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function buildQueue(pool, size) {
+  const now = Date.now();
+  const due = pool.filter((w) => progress.cards[w.w] && progress.cards[w.w].d <= now).sort((a, b) => progress.cards[a.w].d - progress.cards[b.w].d);
+  const fresh = pool.filter((w) => !progress.cards[w.w]);
+  const newCap = Math.max(5, Math.ceil(size / 2));
+  let q = due.slice(0, size);
+  q = q.concat(fresh.slice(0, Math.min(newCap, size - q.length)));
+  if (q.length < size) q = q.concat(fresh.slice(newCap, newCap + size - q.length));
+  return shuffle(q);
+}
+function grade(word, g) {
+  const now = Date.now();
+  const c = progress.cards[word] || { b: 0, s: 0, x: 0, d: now };
+  c.s += 1; c.l = now;
+  if (g === 0) { c.b = 0; c.x += 1; c.d = now; }
+  else if (g === 1) { c.b = Math.max(1, c.b); c.d = now + DAY; }
+  else { c.b = c.s === 1 ? 2 : Math.min(c.b + 1, INTERVALS.length - 1); c.d = now + INTERVALS[c.b] * DAY; }
+  progress.cards[word] = c;
+  const k = todayKey();
+  progress.days[k] = (progress.days[k] || 0) + 1;
+  progress.updated = now;
+  scheduleSave();
+}
+
+// ---------- home ----------
+function renderHome() {
+  const scope = WORDS.filter(inScope);
+  const all = counts(), sc = counts(scope);
+  $("st-due").textContent = all.due;
+  $("st-new").textContent = all.fresh;
+  $("st-known").textContent = all.known + " / " + WORDS.length;
+  $("st-today").textContent = progress.days[todayKey()] || 0;
+  const box = $("chapters"); box.textContent = "";
+  const mk = (label, val) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(val === null ? settings.chapters.length === 0 : settings.chapters.includes(val)));
+    b.onclick = () => {
+      if (val === null) settings.chapters = [];
+      else settings.chapters = settings.chapters.includes(val) ? settings.chapters.filter((x) => x !== val) : [...settings.chapters, val];
+      saveSettings(); renderHome();
+    };
+    box.appendChild(b);
+  };
+  mk("전체", null);
+  chapterList.forEach((c) => mk(c, c));
+  for (const b of $("modes").children) b.setAttribute("aria-pressed", String(b.dataset.mode === settings.mode));
+  for (const b of $("sizes").children) b.setAttribute("aria-pressed", String(+b.dataset.size === settings.size));
+  const willDue = Math.min(sc.due, settings.size);
+  $("plan-hint").textContent = sc.due + sc.fresh === 0
+    ? "이 범위는 오늘 할 게 없어요. 시작하면 아무 단어나 연습해요 (기록은 남아요)."
+    : `이 범위: 복습 ${sc.due}개 · 새 단어 ${sc.fresh}개 → 이번 세트는 복습 ${willDue}개부터 나와요.`;
+}
+function saveSettings() { try { localStorage.setItem(LS_KEY + "-settings", JSON.stringify(settings)); } catch {} }
+try { const s = JSON.parse(localStorage.getItem(LS_KEY + "-settings") || "null"); if (s) settings = { ...settings, ...s }; } catch {}
+
+$("modes").onclick = (e) => { const m = e.target.closest("[data-mode]"); if (m) { settings.mode = m.dataset.mode; saveSettings(); renderHome(); } };
+$("sizes").onclick = (e) => { const s = e.target.closest("[data-size]"); if (s) { settings.size = +s.dataset.size; saveSettings(); renderHome(); } };
+
+// ---------- session ----------
+function show(view) {
+  for (const v of ["home", "session", "done", "wrong", "progress"]) $("view-" + v).hidden = v !== view;
+  const tab = view === "wrong" ? "wrong" : view === "progress" ? "progress" : "study";
+  for (const t of ["study", "wrong", "progress"]) $("tab-" + t).setAttribute("aria-selected", String(t === tab));
+}
+function startSession(pool) {
+  let q = buildQueue(pool, settings.size);
+  if (!q.length) q = shuffle(pool.slice()).slice(0, settings.size);
+  if (!q.length) return;
+  session = { queue: q, total: q.length, done: 0, results: [0, 0, 0], missed: new Set(), answered: false };
+  show("session");
+  nextCard();
+}
+function nextCard() {
+  if (!session.queue.length) return finish();
+  const w = session.queue[0];
+  session.answered = false;
+  $("c-word").textContent = w.w;
+  $("c-pos").textContent = w.p;
+  $("c-ch").textContent = w.c;
+  const m = $("c-meaning");
+  m.className = "meaning cover";
+  m.textContent = settings.mode === "flash" ? "뜻을 떠올린 뒤 확인하세요" : "알맞은 뜻을 고르세요";
+  $("count").textContent = `${session.done + 1} / ${session.total}` + (session.queue.length > session.total - session.done ? " · 다시 나온 단어 포함" : "");
+  $("bar").style.width = (session.done / session.total) * 100 + "%";
+  const flash = settings.mode === "flash";
+  $("flash-controls").hidden = !flash;
+  $("choice-controls").hidden = flash;
+  if (flash) { $("reveal").hidden = false; $("grades").hidden = true; $("reveal").focus({ preventScroll: true }); }
+  else renderOptions(w);
+}
+function reveal() {
+  if (!session || session.answered || settings.mode !== "flash") return;
+  const w = session.queue[0];
+  const m = $("c-meaning"); m.className = "meaning"; m.textContent = w.m;
+  $("reveal").hidden = true; $("grades").hidden = false;
+  session.answered = true;
+}
+function answer(g) {
+  const w = session.queue.shift();
+  grade(w.w, g);
+  session.results[g]++;
+  if (g === 0) {
+    session.missed.add(w.w);
+    session.queue.splice(Math.min(3, session.queue.length), 0, w);
+  } else session.done++;
+  nextCard();
+}
+function renderOptions(w) {
+  const pick = (list) => shuffle(list.filter((x) => x.w !== w.w && x.m !== w.m));
+  let pool = pick(WORDS.filter((x) => x.p === w.p));
+  if (pool.length < 3) pool = pool.concat(pick(WORDS.filter((x) => x.p !== w.p)));
+  const opts = shuffle([w, ...pool.slice(0, 3)]);
+  const box = $("options"); box.textContent = "";
+  opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.dataset.correct = String(o.w === w.w);
+    const k = document.createElement("kbd"); k.textContent = i + 1;
+    const t = document.createElement("span"); t.textContent = o.m;
+    b.append(k, t);
+    b.onclick = () => choose(b);
+    box.appendChild(b);
+  });
+  $("next").hidden = true;
+}
+function choose(btn) {
+  if (session.answered) return;
+  session.answered = true;
+  const ok = btn.dataset.correct === "true";
+  for (const b of $("options").children) {
+    b.disabled = true;
+    if (b.dataset.correct === "true") b.classList.add("right");
+  }
+  if (!ok) btn.classList.add("wrong");
+  const w = session.queue[0];
+  const m = $("c-meaning"); m.className = "meaning"; m.textContent = w.m;
+  session.pendingGrade = ok ? 2 : 0;
+  $("next").hidden = false; $("next").focus({ preventScroll: true });
+}
+function finish() {
+  $("bar").style.width = "100%";
+  [0, 1, 2].forEach((g) => ($("sum-" + g).textContent = session.results[g]));
+  const box = $("sum-missed"); box.textContent = "";
+  if (session.missed.size) {
+    const h = document.createElement("div"); h.className = "label"; h.textContent = "이번에 몰랐던 단어";
+    const t = document.createElement("table");
+    for (const word of session.missed) {
+      const r = t.insertRow();
+      const a = r.insertCell(); a.className = "w"; a.textContent = word;
+      r.insertCell().textContent = byWord[word].m;
+    }
+    box.append(h, t);
+  }
+  show("done");
+  session = null;
+}
+
+$("start").onclick = () => startSession(WORDS.filter(inScope));
+$("reveal").onclick = reveal;
+$("grades").onclick = (e) => { const b = e.target.closest("[data-g]"); if (b && session && session.answered) answer(+b.dataset.g); };
+$("next").onclick = () => { if (session && session.answered) answer(session.pendingGrade); };
+$("quit").onclick = () => { if (session && session.done + session.results[0] > 0) finish(); else { session = null; show("home"); renderHome(); } };
+$("home").onclick = () => { show("home"); renderHome(); };
+$("again").onclick = () => startSession(WORDS.filter(inScope));
+
+document.addEventListener("keydown", (e) => {
+  if (!session || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (settings.mode === "flash") {
+    if ((e.key === " " || e.key === "Enter") && !session.answered) { e.preventDefault(); reveal(); }
+    else if (session.answered && ["1", "2", "3"].includes(e.key)) answer(+e.key - 1);
+  } else {
+    if (!session.answered && ["1", "2", "3", "4"].includes(e.key)) { const b = $("options").children[+e.key - 1]; if (b) choose(b); }
+    else if (session.answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); answer(session.pendingGrade); }
+  }
+});
+
+// ---------- wrong notes ----------
+let hideMeaning = false;
+function renderWrong() {
+  const list = Object.entries(progress.cards).filter(([w, c]) => c.x > 0 && byWord[w]).sort((a, b) => b[1].x - a[1].x || b[1].l - a[1].l);
+  const t = $("wrong-table"); t.textContent = "";
+  $("drill-wrong").disabled = !list.length;
+  if (!list.length) { const r = t.insertRow(); const c = r.insertCell(); c.className = "empty"; c.textContent = "아직 틀린 단어가 없어요. 학습 탭에서 시작해 보세요."; return; }
+  const h = t.createTHead().insertRow();
+  ["단어", "뜻", "틀린 횟수"].forEach((x, i) => { const th = document.createElement("th"); th.textContent = x; if (i === 2) th.style.textAlign = "right"; h.appendChild(th); });
+  const body = t.createTBody();
+  for (const [w, c] of list) {
+    const r = body.insertRow();
+    const a = r.insertCell(); a.className = "w"; a.textContent = w;
+    const m = r.insertCell(); m.textContent = hideMeaning ? "•••" : byWord[w].m; m.style.cursor = hideMeaning ? "pointer" : ""; m.onclick = () => { if (hideMeaning) m.textContent = byWord[w].m; };
+    const n = r.insertCell(); n.className = "num"; n.textContent = c.x;
+  }
+}
+$("toggle-meaning").onclick = (e) => { hideMeaning = !hideMeaning; e.currentTarget.setAttribute("aria-pressed", String(hideMeaning)); renderWrong(); };
+$("drill-wrong").onclick = () => {
+  const pool = Object.entries(progress.cards).filter(([w, c]) => c.x > 0 && byWord[w]).sort((a, b) => b[1].x - a[1].x).map(([w]) => byWord[w]);
+  if (!pool.length) return;
+  const q = pool.slice(0, settings.size);
+  session = { queue: shuffle(q), total: q.length, done: 0, results: [0, 0, 0], missed: new Set(), answered: false };
+  show("session"); nextCard();
+};
+
+// ---------- progress ----------
+function renderProgress() {
+  const t = $("progress-table"); t.textContent = "";
+  const h = t.createTHead().insertRow();
+  ["범위", "단어", "익힘", "학습 중", "새 단어", "오늘 복습"].forEach((x, i) => { const th = document.createElement("th"); th.textContent = x; if (i) th.style.textAlign = "right"; h.appendChild(th); });
+  const body = t.createTBody();
+  for (const ch of [...chapterList, "합계"]) {
+    const list = ch === "합계" ? WORDS : WORDS.filter((w) => w.c === ch);
+    const c = counts(list);
+    const r = body.insertRow();
+    const a = r.insertCell(); a.textContent = ch; if (ch === "합계") a.style.fontWeight = "700";
+    for (const v of [list.length, c.known, list.length - c.known - c.fresh, c.fresh, c.due]) { const d = r.insertCell(); d.className = "num"; d.textContent = v; }
+  }
+}
+
+$("tab-study").onclick = () => { if (session) show("session"); else { show("home"); renderHome(); } };
+$("tab-wrong").onclick = () => { show("wrong"); renderWrong(); };
+$("tab-progress").onclick = () => { show("progress"); renderProgress(); };
+
+connect();
+</script>
